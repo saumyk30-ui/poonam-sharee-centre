@@ -1,0 +1,371 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boss Dashboard | Poonam Sharee Centre</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+
+
+
+</head>
+<body>
+<div class="admin-layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <div class="brand-mark">P</div>
+      <div>
+        <strong>POONAM</strong>
+        <small>SHAREE CENTRE</small>
+      </div>
+    </div>
+
+    <div class="side-label">MAIN MENU</div>
+    <nav class="side-nav">
+      <button class="nav-item active" data-page="dashboard"><span>◆</span> Dashboard</button>
+      <button class="nav-item" data-page="products"><span>◇</span> Products</button>
+      <button class="nav-item" data-page="orders"><span>▣</span> Orders</button>
+      <button class="nav-item" data-page="customers"><span>♙</span> Customers</button>
+      <button class="nav-item" data-page="stock"><span>▤</span> Stock & Purchases</button>
+      <button class="nav-item" data-page="suppliers"><span>♧</span> Suppliers</button>
+      <button class="nav-item" data-page="expenses"><span></span> Expenses</button>
+      <button class="nav-item" data-page="payments"><span></span> UPI & Payments</button>
+      <button class="nav-item" data-page="delivery"><span>➜</span> Delivery & Pickup</button>
+    </nav>
+
+    <div class="side-label">STORE MANAGEMENT</div>
+    <nav class="side-nav">
+      <button class="nav-item" data-page="website"><span>▧</span> Website Design</button>
+      <button class="nav-item" data-page="employees"><span>♧</span> Employees</button>
+      <button class="nav-item" data-page="whatsapp"><span>◉</span> WhatsApp</button>
+      <button class="nav-item" data-page="reports"><span>▤</span> Reports</button>
+      <button class="nav-item" data-page="settings"><span>⚙</span> Store Settings</button>
+      <button class="nav-item" data-page="data-tools"><span>⇩</span> Export & Backup</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="boss-profile">
+        <div class="profile-avatar">B</div>
+        <div><strong>Boss Account</strong><small>Owner dashboard</small></div>
+      </div>
+      <a class="view-site" href="index.html">↗ View Website</a>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <div><small class="top-eyebrow">POONAM SHAREE CENTRE & GARMENTS</small>
+        <h1 id="pageTitle">Dashboard Overview</h1></div>
+      </div>
+      <div class="top-actions">
+        <span class="store-status"><i></i> Store dashboard</span>
+        <a href="index.html" class="top-site">View Store ↗</a>
+      </div>
+    </header>
+
+    <div class="content-area">
+
+      <!-- DASHBOARD -->
+      <section class="page-section active" id="page-dashboard">
+        <div class="welcome-banner">
+          <div>
+            <span class="welcome-tag">BOSS CONTROL CENTRE</span>
+            <h2>Welcome to your store!</h2>
+            <p>Manage your products, payments, orders and website from one place.</p>
+          </div>
+          <div class="welcome-decoration">✦</div>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-icon purple"></div><div><small>Total Sales</small><h3>0</h3><span>Backend connection pending</span></div></article>
+          <article class="stat-card"><div class="stat-icon gold">▣</div><div><small>Total Orders</small><h3>0</h3><span>Live orders not connected</span></div></article>
+          <article class="stat-card"><div class="stat-icon pink">♙</div><div><small>Customers</small><h3>0</h3><span>Customer database pending</span></div></article>
+          <article class="stat-card"><div class="stat-icon green">◇</div><div><small>Products</small><h3>Demo</h3><span>Product database pending</span></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="dash-card">
+            <div class="card-heading"><div><h3>Quick Actions</h3><p>Frequently used store controls</p></div></div>
+            <div class="quick-grid">
+              <button class="quick-action" data-go="products"><span>+</span><b>Manage Products</b><small>Product catalogue</small></button>
+              <button class="quick-action" data-go="payments"><span>◆</span><b>UPI & QR Settings</b><small>Payment details</small></button>
+              <button class="quick-action" data-go="website"><span>▧</span><b>Edit Homepage</b><small>Text and slider photos</small></button>
+              <button class="quick-action" data-go="delivery"><span>➜</span><b>Delivery Settings</b><small>Delivery and pickup</small></button>
+            </div>
+          </article>
+          <article class="dash-card status-card">
+            <div class="card-heading"><div><h3>Store Setup Checklist</h3><p>Prepare your online store</p></div></div>
+            <div class="setup-row"><span class="setup-dot"></span><div><b>Homepage controls</b><small>Browser demo available</small></div><em>Available</em></div>
+            <div class="setup-row"><span class="setup-dot gold-dot"></span><div><b>UPI & QR settings</b><small>Local browser saving</small></div><em>Setup</em></div>
+            <div class="setup-row"><span class="setup-dot gray-dot"></span><div><b>Secure backend</b><small>Database and login required</small></div><em>Pending</em></div>
+            <div class="setup-row"><span class="setup-dot gray-dot"></span><div><b>Payment verification</b><small>Gateway integration required</small></div><em>Pending</em></div>
+          </article>
+        </div>
+
+        <div class="notice"><strong>Important:</strong> This is currently a local admin interface. Real orders, sales, customer accounts and payment verification will appear only after the secure backend is connected.</div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="page-section" id="page-products">
+        <div class="section-heading">
+          <div><span class="section-kicker">CATALOGUE</span><h2>Product Management</h2>
+          <p>Add, edit, photograph and manage shop products.</p></div>
+          <span class="local-badge">Live database</span>
+        </div>
+        <article class="dash-card" style="margin-bottom:20px">
+          <h3 id="productFormHeading">Add New Product</h3>
+          <form id="liveProductForm">
+            <input type="hidden" id="liveProductId">
+            <div class="feature-grid">
+              <div><label>Product name *</label><input id="liveName" required maxlength="180" style="width:100%"></div>
+              <div><label>Product code</label><input id="liveCode" maxlength="80" style="width:100%"></div>
+              <div><label>Category *</label>
+                <select id="liveCategory" required style="width:100%">
+                  <option value="">Choose category</option>
+                  <option>Sarees</option><option>Shawls</option>
+                  <option>Men's Readymade</option><option>Women's Readymade</option>
+                  <option>Shirts</option><option>Pants</option><option>Other</option>
+                </select>
+              </div>
+              <div><label>Price () *</label><input id="livePrice" type="number" min="0" step="0.01" required style="width:100%"></div>
+              <div><label>Stock quantity *</label><input id="liveStock" type="number" min="0" step="1" required style="width:100%"></div>
+              <div><label>Product photo (JPG/PNG/WEBP, max 8 MB)</label><input id="liveImage" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="width:100%"></div>
+            </div>
+            <label>Description</label><textarea id="liveDescription" rows="3" maxlength="3000" style="width:100%"></textarea>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+              <button class="primary-btn" type="submit" id="liveSaveProduct">Save Product</button>
+              <button class="secondary-btn" type="button" id="liveCancelEdit">Clear</button>
+            </div>
+            <p id="liveProductStatus" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+        <article class="dash-card">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+            <h3 id="liveListHeading">Your Products</h3>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="secondary-btn" id="liveRefreshProducts">Refresh</button>
+              <button type="button" class="secondary-btn" id="liveShowArchived">Archived</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;min-width:650px">
+              <thead><tr><th>Photo</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead>
+              <tbody id="liveProductRows"><tr><td colspan="6">Loading products...</td></tr></tbody>
+            </table>
+          </div>
+          <p id="liveListStatus" role="status"></p>
+        </article>
+      </section>
+
+      <!-- ORDERS -->
+      <section class="page-section" id="page-orders">
+        <div class="section-heading"><div><span class="section-kicker">SALES</span><h2>Order Management</h2><p>Record and update orders. Online checkout is not yet connected.</p></div><span class="local-badge">Manual order ledger</span></div>
+        <article class="dash-card"><h3>Add Order</h3><form id="manualOrderForm"><div class="feature-grid"><div><label>Customer name</label><input id="orderCustomer" required></div><div><label>Phone</label><input id="orderPhone" required minlength="10"></div><div><label>Total ()</label><input id="orderTotal" type="number" min="0" step="0.01" required></div><div><label>PIN code</label><input id="orderPin" maxlength="10"></div><div><label>Address</label><input id="orderAddress"></div><div><label>Fulfilment</label><select id="orderFulfilment"><option value="delivery">Home delivery</option><option value="pickup">Store pickup</option></select></div></div><button class="primary-btn" type="submit">Save Order</button><p id="orderStatus" role="status"></p></form></article>
+        <article class="dash-card"><h3>Orders</h3><div style="overflow-x:auto"><table style="width:100%;min-width:850px"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th>Update</th></tr></thead><tbody id="orderRows"><tr><td colspan="6">Loading...</td></tr></tbody></table></div></article>
+        <div class="notice warning-notice">Payment status ko sirf bank/gateway confirmation dekhkar Paid karein. Customer screenshot apne aap payment proof nahi hai.</div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section class="page-section" id="page-customers">
+        <div class="section-heading"><div><span class="section-kicker">CUSTOMER CARE</span><h2>Customers</h2><p>Customer accounts and order history.</p></div><span class="coming-badge">Backend pending</span></div>
+        <article class="dash-card"><h3>Customer Directory</h3><div style="overflow-x:auto"><table style="width:100%;min-width:850px"><thead><tr><th>Name</th><th>Phone</th><th>Last Address</th><th>Orders</th><th>Order Value</th><th>Last Order</th><th>Notes / Tags</th></tr></thead><tbody id="customerRows"><tr><td colspan="7">Loading...</td></tr></tbody></table></div></article>
+        <article class="dash-card"><h3>Save Customer Note</h3><form id="customerNoteForm"><div class="feature-grid"><div><label>Customer phone (10+ digits)</label><input id="customerNotePhone" required minlength="10"></div><div><label>Customer name</label><input id="customerNoteName"></div><div><label>Tags</label><input id="customerNoteTags" placeholder="Regular, VIP, Follow-up"></div><div class="full"><label>Private store note</label><textarea id="customerNoteText" rows="3" maxlength="1000" placeholder="Size preference, follow-up reminder, etc."></textarea></div></div><button class="primary-btn">Save Customer Note</button><p id="customerNoteStatus" role="status"></p></form></article>
+      </section>
+
+      <!-- STOCK & PURCHASES -->
+      <section class="page-section" id="page-stock">
+        <div class="section-heading"><div><span class="section-kicker">INVENTORY CONTROL</span><h2>Stock & Purchases</h2><p>Record stock corrections and supplier purchases. Every change is logged.</p></div><span class="local-badge">Database ledger</span></div>
+        <article class="dash-card"><h3>Adjust Stock</h3><form id="stockAdjustForm"><div class="feature-grid"><div><label>Product ID</label><select id="stockProductId" required><option value="">Choose product</option></select></div><div><label>Quantity change (+/-)</label><input id="stockDelta" type="number" required></div><div class="full"><label>Reason</label><input id="stockReason" maxlength="300" required></div></div><button class="primary-btn">Save Stock Adjustment</button><p id="stockStatus" role="status"></p></form></article>
+        <article class="dash-card"><h3>Receive Supplier Purchase</h3><form id="purchaseForm"><div class="feature-grid"><div><label>Supplier ID</label><select id="purchaseSupplierId" required><option value="">Choose supplier</option></select></div><div><label>Product ID</label><select id="purchaseProductId" required><option value="">Choose product</option></select></div><div><label>Quantity received</label><input id="purchaseQty" type="number" min="1" required></div><div><label>Unit cost ()</label><input id="purchaseCost" type="number" min="0" step="0.01" required></div><div class="full"><label>Notes</label><input id="purchaseNotes" maxlength="500"></div></div><button class="primary-btn">Receive Purchase & Increase Stock</button><p id="purchaseStatus" role="status"></p></form></article>
+        <article class="dash-card"><h3>Recent Stock Movements</h3><button type="button" class="secondary-btn" id="refreshStock">Refresh</button><div id="stockRows">Loading...</div></article>
+      </section>
+
+      <!-- SUPPLIERS -->
+      <section class="page-section" id="page-suppliers">
+        <div class="section-heading"><div><span class="section-kicker">VENDOR DIRECTORY</span><h2>Suppliers</h2><p>Keep supplier contact details for purchases.</p></div></div>
+        <article class="dash-card"><form id="supplierForm"><div class="feature-grid"><div><label>Supplier name</label><input id="supplierName" required minlength="2"></div><div><label>Phone</label><input id="supplierPhone"></div><div><label>Address</label><input id="supplierAddress"></div><div><label>Notes</label><input id="supplierNotes"></div></div><button class="primary-btn">Add Supplier</button><p id="supplierStatus" role="status"></p></form></article>
+        <article class="dash-card"><h3>Supplier List</h3><div id="supplierRows">Loading...</div></article>
+      </section>
+
+      <!-- EXPENSES -->
+      <section class="page-section" id="page-expenses">
+        <div class="section-heading"><div><span class="section-kicker">CASHBOOK</span><h2>Expenses</h2><p>Record rent, packaging, transport and other store expenses.</p></div></div>
+        <article class="dash-card"><h3>Add Expense</h3><form id="expenseForm"><div class="feature-grid"><div><label>Date</label><input id="expenseDate" type="date" required></div><div><label>Category</label><select id="expenseCategory"><option>Rent</option><option>Transport</option><option>Packaging</option><option>Utilities</option><option>Marketing</option><option>Salary</option><option>Other</option></select></div><div><label>Amount ()</label><input id="expenseAmount" type="number" min="0.01" step="0.01" required></div><div><label>Description</label><input id="expenseDescription" maxlength="400"></div></div><button class="primary-btn">Save Expense</button><p id="expenseStatus" role="status"></p></form></article>
+        <article class="dash-card"><h3>Expense Ledger</h3><p id="expenseMonthTotal"></p><div id="expenseRows">Loading...</div></article>
+      </section>
+
+      <!-- DATA TOOLS -->
+      <section class="page-section" id="page-data-tools">
+        <div class="section-heading"><div><span class="section-kicker">DATA MANAGEMENT</span><h2>Export & Backup</h2><p>Download business records for offline bookkeeping and recovery.</p></div></div>
+        <article class="dash-card"><h3>Download CSV Reports</h3><p>Export products, orders, customers, expenses and stock history.</p><div class="button-row"><button class="secondary-btn" data-export="products">Products CSV</button><button class="secondary-btn" data-export="orders">Orders CSV</button><button class="secondary-btn" data-export="customers">Customers CSV</button><button class="secondary-btn" data-export="expenses">Expenses CSV</button><button class="secondary-btn" data-export="stock">Stock CSV</button></div><p id="exportStatus" role="status"></p></article>
+        <article class="dash-card"><h3>Full Database Backup</h3><p>Downloads a consistent SQLite backup. Store it somewhere private and safe.</p><button class="primary-btn" id="downloadDbBackup">Download Database Backup</button><p id="backupStatus" role="status"></p></article>
+      </section>
+
+      <!-- PAYMENTS -->
+      <section class="page-section" id="page-payments">
+        <div class="section-heading"><div><span class="section-kicker">PAYMENT CONTROL</span><h2>UPI & Payment Settings</h2><p>Set your shop's payment details and QR code.</p></div><span class="local-badge">Local browser demo</span></div>
+
+        <div class="payment-layout">
+          <article class="dash-card payment-form">
+            <h3>Shop UPI Details</h3>
+            <p class="muted">Apna business UPI ID aur payment instructions yahan enter karein.</p>
+            <label for="upiId">Business UPI ID</label>
+            <input id="upiId" type="text" placeholder="example@bank" autocomplete="off">
+            <label for="upiName">UPI Account / Shop Name</label>
+            <input id="upiName" type="text" placeholder="Poonam Sharee Centre">
+            <label for="paymentNote">Payment Instructions</label>
+            <textarea id="paymentNote" rows="3" placeholder="Payment karne ke baad order confirmation ka wait karein."></textarea>
+            <label class="toggle-row"><input id="prepaidOnly" type="checkbox" checked><span><b>Prepaid orders only</b><small>Cash on Delivery band rahega.</small></span></label>
+            <div class="button-row"><button class="btn-primary" id="saveUpi" type="button">Save UPI Settings</button><button class="btn-light" id="resetUpi" type="button">Reset</button></div>
+            <p class="form-status" id="upiStatus" aria-live="polite"></p>
+          </article>
+
+          <article class="dash-card qr-card">
+            <h3>UPI QR Code</h3>
+            <p class="muted">Apne shop ka asli UPI QR image upload karein.</p>
+            <div class="qr-preview-wrap"><img id="qrPreview" alt="UPI QR preview" hidden><div id="qrPlaceholder"><span>◆</span><b>QR Preview</b><small>Uploaded QR will appear here</small></div></div>
+            <label class="upload-label" for="qrUpload">Choose QR Image</label>
+            <input id="qrUpload" type="file" accept="image/png,image/jpeg,image/webp">
+            <div class="button-row"><button class="btn-primary" id="saveQr" type="button">Save QR Image</button><button class="btn-light" id="removeQr" type="button">Remove QR</button></div>
+            <p class="form-status" id="qrStatus" aria-live="polite"></p>
+          </article>
+        </div>
+
+        <div class="notice warning-notice"><strong>Payment safety:</strong> QR upload aur UPI details save karna payment verification nahi hai. Actual payment confirmation ke liye verified bank/gateway webhook integration zaroori hai. Customer screenshot ko akela proof na maanein.</div>
+      </section>
+
+      <!-- DELIVERY -->
+      <section class="page-section" id="page-delivery">
+        <div class="section-heading"><div><span class="section-kicker">FULFILMENT</span><h2>Delivery & Store Pickup</h2><p>Configure the two ways customers receive orders.</p></div><span class="coming-badge">Backend pending</span></div>
+        <article class="dash-card"><h3>Delivery Rules</h3><div class="form-grid"><div><label>Delivery charge ()</label><input id="deliveryCharge" type="number" min="0" step="1" value="0"></div><div><label>Free delivery above (, 0 = off)</label><input id="freeShippingAbove" type="number" min="0" step="1" value="0"></div><div class="full"><label>Serviceable PIN codes (comma separated; blank means confirm manually)</label><textarea id="serviceablePincodes" rows="3" placeholder="209801, 209825"></textarea></div><div class="full"><label>Pickup address</label><input id="pickupAddress" value="Bichhiya, Unnao, Uttar Pradesh, India"></div></div><button type="button" class="btn-primary" id="saveDelivery">Save Delivery Settings</button><p id="deliveryStatus" class="form-status" role="status"></p></article>
+        <div class="notice">PIN code list is your own configured serviceability list, not a live courier network check. Confirm courier availability before dispatch.</div>
+      </section>
+
+      <!-- WEBSITE -->
+      <section class="page-section" id="page-website">
+        <div class="section-heading"><div><span class="section-kicker">WEBSITE CONTROL</span><h2>Homepage Management</h2><p>Change the content and slider photos on your website.</p></div><span class="local-badge">Browser storage</span></div>
+
+        <article class="dash-card">
+          <h3>Homepage Text</h3>
+          <div class="form-grid">
+            <div><label for="eyebrow">Small Heading</label><input id="eyebrow" type="text"></div>
+            <div><label for="buttonText">Button Text</label><input id="buttonText" type="text"></div>
+            <div class="full"><label for="heading">Main Heading</label><textarea id="heading" rows="3"></textarea><label class="check"><input id="show_heading" type="checkbox"> Show main heading</label></div>
+            <div class="full"><label for="description">Description</label><textarea id="description" rows="3"></textarea><label class="check"><input id="show_description" type="checkbox"> Show description</label></div>
+            <div class="full"><label for="buttonUrl">Button Link</label><input id="buttonUrl" type="text"></div>
+          </div>
+          <label class="check"><input id="show_eyebrow" type="checkbox"> Show small heading</label>
+          <label class="check"><input id="show_buttonText" type="checkbox"> Show button</label>
+          <div class="button-row"><button class="btn-primary" id="saveText" type="button">Save Homepage Text</button><button class="btn-light" id="resetText" type="button">Reset Text</button></div>
+          <p id="textStatus" class="form-status" aria-live="polite"></p>
+        </article>
+
+        <article class="dash-card">
+          <h3>Homepage Slider Photos</h3>
+          <p class="muted">JPG, PNG or WEBP · Maximum 8 MB per image.</p>
+          <div class="photo-grid" id="photoGrid">
+            <article class="photo-card"><h4>Slide 1</h4><img id="preview0" alt="Slide 1 preview"><input type="file" id="photo0" accept="image/jpeg,image/png,image/webp"><button type="button" class="btn-light restore" data-index="0">Restore Default</button><p id="photoStatus0" class="form-status"></p></article>
+            <article class="photo-card"><h4>Slide 2</h4><img id="preview1" alt="Slide 2 preview"><input type="file" id="photo1" accept="image/jpeg,image/png,image/webp"><button type="button" class="btn-light restore" data-index="1">Restore Default</button><p id="photoStatus1" class="form-status"></p></article>
+            <article class="photo-card"><h4>Slide 3</h4><img id="preview2" alt="Slide 3 preview"><input type="file" id="photo2" accept="image/jpeg,image/png,image/webp"><button type="button" class="btn-light restore" data-index="2">Restore Default</button><p id="photoStatus2" class="form-status"></p></article>
+            <article class="photo-card"><h4>Slide 4</h4><img id="preview3" alt="Slide 4 preview"><input type="file" id="photo3" accept="image/jpeg,image/png,image/webp"><button type="button" class="btn-light restore" data-index="3">Restore Default</button><p id="photoStatus3" class="form-status"></p></article>
+          </div>
+        </article>
+      </section>
+
+      <!-- EMPLOYEES -->
+      <section class="page-section" id="page-employees">
+        <div class="section-heading"><div><span class="section-kicker">TEAM ACCESS</span><h2>Employee Management</h2><p>Create separate staff logins. Staff can manage products only.</p></div><span class="local-badge">Server protected</span></div>
+        <article class="dash-card"><h3>Create Employee Account</h3><form id="employeeForm"><div class="feature-grid"><div><label>Employee name</label><input id="employeeName" required minlength="2" maxlength="100"></div><div><label>Username (unique)</label><input id="employeeLogin" required minlength="4" maxlength="80" autocomplete="off"></div><div><label>Temporary password (8+ characters)</label><input id="employeePassword" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></div></div><button class="primary-btn" type="submit">Create Employee</button><p id="employeeStatus" role="status"></p></form></article>
+        <article class="dash-card"><h3>Employee Accounts</h3><div style="overflow-x:auto"><table style="width:100%;min-width:600px"><thead><tr><th>Name</th><th>Username</th><th>Status</th><th>Actions</th></tr></thead><tbody id="employeeRows"><tr><td colspan="4">Loading...</td></tr></tbody></table></div></article>
+        <article class="dash-card"><h3>Employee Activity (Boss only)</h3><div id="employeeActivity">Loading activity...</div></article>
+        <div class="notice">Privacy: Employees can only see their own activity. Boss activity is excluded from employee activity APIs. Employees cannot access payments, reports, employee accounts or store settings.</div>
+      </section>
+
+      <!-- WHATSAPP -->
+      <section class="page-section" id="page-whatsapp">
+        <div class="section-heading"><div><span class="section-kicker">NOTIFICATIONS</span><h2>WhatsApp Settings</h2><p>Plan store and order notifications.</p></div><span class="coming-badge">Integration pending</span></div>
+        <div class="feature-card"><h3>Customer WhatsApp</h3><p>Customers can send order details using the store WhatsApp number. Automated business notifications require Meta WhatsApp Business API setup and approved credentials.</p><p><b>Store number:</b> 9026489750</p><a class="primary-btn" href="https://wa.me/919026489750" target="_blank" rel="noopener">Open Store WhatsApp</a></div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="page-section" id="page-reports">
+        <div class="section-heading"><div><span class="section-kicker">BUSINESS INSIGHTS</span><h2>Sales & Reports</h2><p>Review business performance.</p></div><span class="coming-badge">Backend pending</span></div>
+        <div class="feature-grid" id="pscReportSummary"><article class="feature-card"><h3>Sales Reports</h3><p>Loading paid order summaries...</p></article></div>
+        <article class="dash-card"><h3>Low Stock Products</h3><div id="pscLowStock">Loading...</div><button type="button" class="secondary-btn" id="pscRefreshReports">Refresh Reports</button></article>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page-section" id="page-settings">
+        <div class="section-heading"><div><span class="section-kicker">CONFIGURATION</span><h2>Store Settings</h2><p>Your shop's core business information.</p></div><span class="coming-badge">Backend pending</span></div>
+        <article class="dash-card"><h3>Store Profile</h3><div class="form-grid"><div><label>Business name</label><input id="storeName" value="Poonam Sharee Centre & Garments"></div><div><label>WhatsApp number (with country code)</label><input id="storeWhatsapp" value="919026489750"></div><div class="full"><label>Store address</label><textarea id="storeAddress" rows="2">Bichhiya, Unnao, Uttar Pradesh, India</textarea></div><div class="full"><label>Payment policy</label><input id="storePaymentPolicy" value="Prepaid only · No Cash on Delivery"></div></div><button type="button" class="btn-primary" id="saveStore">Save Store Profile</button><p id="storeStatus" class="form-status" role="status"></p></article>
+        <div class="notice warning-notice">Owner login and server-side role protection are enabled. Use a strong unique password and deploy only behind production HTTPS.</div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+
+<div id="pscAuthGate" class="psc-auth-gate">
+  <div class="psc-login-glow psc-glow-one"></div>
+  <div class="psc-login-glow psc-glow-two"></div>
+  <form id="pscLoginForm" class="psc-login-card">
+    <div class="psc-login-brand">
+      <div class="psc-brand-emblem">P</div>
+      <span>POONAM</span>
+      <small>SHAREE CENTRE & GARMENTS</small>
+    </div>
+    <div class="psc-login-heading">
+      <span class="psc-overline">OWNER ACCESS</span>
+      <h2>Welcome Back</h2>
+      <p>Sign in to manage your store dashboard.</p>
+    </div>
+    <label for="pscLoginName">Mobile Number / Username</label>
+    <div class="psc-input-wrap">
+      
+      <input id="pscLoginName" required autocomplete="username"
+        placeholder="Mobile number or username">
+    </div>
+    <label for="pscLoginPassword">Password</label>
+    <div class="psc-input-wrap">
+      
+      <input id="pscLoginPassword" type="password" required
+        autocomplete="current-password" placeholder="Enter your password">
+      <button id="pscTogglePassword" type="button" class="psc-eye">SHOW</button>
+    </div>
+    <button id="pscLoginButton" type="submit" class="psc-login-button">
+      <span>SECURE SIGN IN</span>
+    </button>
+    <p id="pscLoginStatus" class="psc-login-status" role="alert"></p>
+    <div class="psc-login-foot">PRIVATE STORE MANAGEMENT</div>
+  </form>
+</div>
+
+<div id="pscAccountBar" class="psc-account-bar">
+  <span id="pscSignedInAs"></span>
+  <form id="pscPasswordForm" class="psc-password-form">
+    <input id="pscCurrentPassword" type="password" placeholder="Current password"
+      required autocomplete="current-password">
+    <input id="pscNewPassword" type="password" placeholder="New password (4-18 chars)"
+      minlength="4" maxlength="18" required autocomplete="new-password">
+    <button type="submit">Change Password</button>
+  </form>
+  <button id="pscLogout" type="button" class="psc-logout">Logout</button>
+  <span id="pscAccountStatus" role="status"></span>
+</div>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<script src="assets/js/admin.js"></script>
+<script src="assets/js/admin-live.js"></script>
+<script src="assets/js/admin-features.js"></script>
+<script src="assets/js/server-settings.js"></script>
+<script src="assets/js/reports.js"></script>
+<script src="assets/js/boss-tools.js"></script>
+</body>
+</html>
+
+
+

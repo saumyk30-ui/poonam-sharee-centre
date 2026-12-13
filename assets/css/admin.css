@@ -1,0 +1,781 @@
+﻿*{box-sizing:border-box}
+:root{--wine:#68172f;--wine2:#8c2948;--dark:#35101f;--gold:#d6aa59;--cream:#fff8ef;--pink:#f8e9ed;--text:#352630;--muted:#82737b;--line:#eee2dc}
+body{margin:0;background:#f7f3f0;color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.admin-layout{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:258px;background:linear-gradient(180deg,#35101f,#57162d 65%,#3a1021);color:#fff;display:flex;flex-direction:column;z-index:20;overflow-y:auto}
+.side-brand{height:91px;display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid #ffffff20}
+.brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#ffe3a0,#c18a31);color:#4a1c23;font-family:Georgia,serif;font-size:26px;font-weight:bold}
+.side-brand strong{display:block;letter-spacing:2px;font-size:16px;color:#ffe5ac}
+.side-brand small{display:block;font-size:9px;letter-spacing:2px;color:#ead4d5;margin-top:4px}
+.side-label{font-size:10px;font-weight:800;letter-spacing:1.8px;color:#d9b7bf;padding:24px 22px 9px}
+.side-nav{display:grid;gap:4px;padding:0 12px}
+.nav-item{border:0;background:transparent;color:#f4e8e9;text-align:left;padding:12px 13px;border-radius:10px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:13px;transition:.2s}
+.nav-item span{width:22px;text-align:center;color:#e4bd76;font-size:19px}
+.nav-item:hover{background:#ffffff12;color:#fff}
+.nav-item.active{background:linear-gradient(100deg,#a4435d,#7b1c3a);color:#fff;box-shadow:0 5px 15px #21071155}
+.nav-item.active span{color:#ffe3a0}
+.sidebar-bottom{margin-top:auto;padding:18px 15px;border-top:1px solid #ffffff20}
+.boss-profile{display:flex;gap:11px;align-items:center;padding:8px 5px 16px}
+.profile-avatar{width:37px;height:37px;display:grid;place-items:center;border-radius:50%;background:#e4bd76;color:#451629;font-weight:900}
+.boss-profile strong,.boss-profile small{display:block}
+.boss-profile strong{font-size:12px}.boss-profile small{font-size:10px;color:#d9bfc5;margin-top:3px}
+.view-site{display:block;text-align:center;text-decoration:none;color:#ffe3a0;border:1px solid #c99b4e;border-radius:9px;padding:10px;font-size:12px;font-weight:700}
+.main-area{margin-left:258px;min-height:100vh}
+.topbar{height:91px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 34px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top-left{display:flex;align-items:center;gap:14px}
+.top-eyebrow{font-size:9px;letter-spacing:1.5px;color:#a27a55;font-weight:800}
+.topbar h1{font-size:22px;color:var(--wine);margin:5px 0 0;font-family:Georgia,serif}
+.top-actions{display:flex;align-items:center;gap:15px}
+.store-status{font-size:11px;color:#6c5c62}
+.store-status i{display:inline-block;width:7px;height:7px;background:#36a36b;border-radius:50%;margin-right:5px}
+.top-site{color:var(--wine);text-decoration:none;font-size:12px;font-weight:800;border:1px solid #e8d5c8;border-radius:8px;padding:10px 13px}
+.menu-toggle{display:none;border:0;background:#f7e9ec;color:var(--wine);border-radius:8px;padding:8px 11px}
+.content-area{max-width:1500px;margin:auto;padding:30px 34px 55px}
+.page-section{display:none;animation:fade .22s ease}
+.page-section.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.welcome-banner{background:radial-gradient(circle at 90% 20%,#a94b64,transparent 35%),linear-gradient(110deg,#451226,#812340);border-radius:19px;padding:30px 34px;color:white;position:relative;overflow:hidden;box-shadow:0 12px 28px #59142b22}
+.welcome-tag,.section-kicker{font-size:10px;letter-spacing:2px;font-weight:900;color:#e7bd75}
+.welcome-banner h2{font-family:Georgia,serif;font-size:29px;margin:10px 0 7px;color:#fff3df}
+.welcome-banner p{font-size:13px;color:#f1dfe1;margin:0;max-width:560px;line-height:1.6}
+.welcome-decoration{position:absolute;right:65px;top:-32px;font-size:180px;color:#ffffff13}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;display:flex;align-items:center;gap:13px;box-shadow:0 5px 18px #4a1c2008;min-width:0}
+.stat-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;font-size:21px;font-weight:800;flex-shrink:0}
+.purple{background:#f0e8f7;color:#754b91}.gold{background:#fff3d9;color:#a87523}.pink{background:#fae8ed;color:#a23c5c}.green{background:#e4f3e9;color:#34865a}
+.stat-card small{display:block;color:var(--muted);font-size:11px}
+.stat-card h3{font-size:22px;margin:5px 0;color:var(--wine)}
+.stat-card span{font-size:9px;color:#9b8a91}
+.dashboard-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.dash-card{background:white;border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:0 5px 20px #4a1c2008;min-width:0}
+.card-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.dash-card h3,.feature-card h3{color:var(--wine);font-family:Georgia,serif;font-size:19px;margin:0 0 7px}
+.card-heading p,.muted{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.quick-action{background:#fffaf6;border:1px solid #f0e2d7;border-radius:12px;text-align:left;padding:14px;color:var(--text);transition:.2s}
+.quick-action:hover{border-color:#d3a75e;transform:translateY(-2px)}
+.quick-action span{display:block;color:var(--wine2);font-size:22px;margin-bottom:9px}
+.quick-action b,.quick-action small{display:block}
+.quick-action b{font-size:12px;color:var(--wine)}
+.quick-action small{font-size:10px;color:var(--muted);margin-top:4px}
+.setup-row{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #f1e8e2}
+.setup-row:last-child{border:0}
+.setup-dot{width:9px;height:9px;border-radius:50%;background:#43a374;flex-shrink:0}
+.gold-dot{background:#d6a64d}.gray-dot{background:#aaa}
+.setup-row div{flex:1}.setup-row b,.setup-row small{display:block}
+.setup-row b{font-size:11px}.setup-row small{font-size:10px;color:var(--muted);margin-top:3px}
+.setup-row em{font-size:9px;color:#92734d;font-style:normal}
+.notice{background:#f0eaf6;border:1px solid #e1d3eb;border-radius:12px;padding:15px 17px;color:#59436a;font-size:12px;line-height:1.65;margin-top:19px}
+.warning-notice{background:#fff5e3;border-color:#f0d9a9;color:#78551b}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:4px 0 22px}
+.section-heading h2{font: bold 28px Georgia,serif;color:var(--wine);margin:7px 0}
+.section-heading p{font-size:12px;color:var(--muted);margin:0}
+.coming-badge,.local-badge{font-size:10px;font-weight:800;padding:8px 11px;border-radius:30px;background:#f1eaf5;color:#75518b;white-space:nowrap}
+.local-badge{background:#fff1d8;color:#91651e}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feature-card{background:white;border:1px solid var(--line);border-radius:15px;padding:23px;box-shadow:0 5px 18px #4a1c2008}
+.feature-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#f9e9ed;color:var(--wine);font-size:21px;margin-bottom:15px}
+.feature-card p{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:0}
+.payment-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.payment-form label,.qr-card label{display:block;font-size:12px;font-weight:750;color:#5b3442;margin:16px 0 7px}
+.payment-form input,.payment-form textarea,.qr-card input[type=file],.form-grid input,.form-grid textarea{width:100%;padding:12px;border:1px solid #e4d4cb;border-radius:9px;background:#fffdfa;color:var(--text);outline:none}
+.payment-form input:focus,.payment-form textarea:focus,.form-grid input:focus,.form-grid textarea:focus{border-color:#a34460;box-shadow:0 0 0 3px #a3446015}
+.toggle-row{display:flex!important;align-items:center;gap:10px;padding:12px;background:#fff8ef;border-radius:10px}
+.toggle-row input{width:17px!important;height:17px}
+.toggle-row span{display:block}.toggle-row b,.toggle-row small{display:block}.toggle-row b{font-size:12px}.toggle-row small{font-size:10px;color:var(--muted);margin-top:3px}
+.button-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.btn-primary,.btn-light{border:0;border-radius:9px;padding:11px 16px;font-size:11px;font-weight:800}
+.btn-primary{background:linear-gradient(120deg,#721a38,#a23d5a);color:white}
+.btn-light{background:#f5e9e5;color:#6e293e}
+.form-status{font-size:11px;color:#31805b;min-height:15px;margin:10px 0 0}
+.qr-preview-wrap{min-height:210px;border:1px dashed #d8c2b5;background:#fffaf5;border-radius:13px;display:grid;place-items:center;margin:17px 0;padding:15px}
+.qr-preview-wrap img{max-width:190px;max-height:190px;object-fit:contain}
+#qrPlaceholder{text-align:center;color:#987f83}
+#qrPlaceholder span{display:block;font-size:50px;color:#9b4560}
+#qrPlaceholder b,#qrPlaceholder small{display:block}
+#qrPlaceholder b{font-size:13px;color:var(--wine);margin:7px}
+#qrPlaceholder small{font-size:10px}
+.qr-card input[type=file]{font-size:11px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 17px}
+.form-grid .full{grid-column:1/-1}
+.form-grid label{display:block;font-size:12px;font-weight:750;color:#5b3442;margin:15px 0 7px}
+.check{display:flex!important;align-items:center;gap:8px;font-weight:500!important;margin:10px 0!important}
+.check input{width:16px!important;height:16px}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
+.photo-card{border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}
+.photo-card h4{margin:0 0 10px;color:var(--wine)}
+.photo-card img{width:100%;height:170px;object-fit:cover;border-radius:9px;background:#f3ece8;display:block;margin-bottom:10px}
+.photo-card input{width:100%;font-size:10px}
+.photo-card button{margin-top:10px}
+.mobile-overlay{display:none}
+@media(max-width:1100px){.stat-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.content-area{padding:24px}}
+@media(max-width:760px){
+.sidebar{transform:translateX(-100%);transition:transform .25s}.sidebar.open{transform:translateX(0)}
+.main-area{margin-left:0}.menu-toggle{display:block}.topbar{height:75px;padding:0 15px}.topbar h1{font-size:18px}.top-eyebrow{font-size:8px}.store-status{display:none}
+.content-area{padding:18px 13px 35px}.welcome-banner{padding:23px 20px}.welcome-banner h2{font-size:23px}.welcome-decoration{right:15px;font-size:120px}
+.stat-grid{gap:9px}.stat-card{padding:12px;gap:8px}.stat-icon{width:35px;height:35px}.stat-card h3{font-size:18px}
+.feature-grid{grid-template-columns:1fr}.payment-layout{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column}.photo-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}
+.top-site{font-size:10px;padding:8px}.dash-card{padding:17px}
+.mobile-overlay.show{display:block;position:fixed;inset:0;background:#1c071599;z-index:15}
+}
+@media(max-width:390px){.stat-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr}.top-site{display:none}}
+
+
+/* ===== POONAM PREMIUM ADMIN UPGRADE ===== */
+:root{
+ --psc-wine:#64152f;--psc-wine2:#922b4d;--psc-gold:#d8ad62;
+ --psc-cream:#fff8ef;--psc-ink:#35212a;--psc-muted:#887780;
+}
+body{background:linear-gradient(135deg,#fbf6f2,#f4e9e8 55%,#fff9ef)}
+button{transition:transform .18s,box-shadow .18s,filter .18s}
+button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.sidebar{box-shadow:8px 0 35px #35101f20}
+.side-brand{background:linear-gradient(120deg,#35101f,#6b1c38)}
+.main-area{background:transparent}
+.topbar{box-shadow:0 5px 25px #4b1c2a0a;backdrop-filter:blur(12px)}
+.content-area{max-width:1600px}
+.welcome-banner{
+ background:linear-gradient(115deg,#4a1028 0%,#822444 58%,#b36b61 100%);
+ border:1px solid #ffffff30;box-shadow:0 18px 40px #64152f25;
+ border-radius:22px;overflow:hidden;position:relative
+}
+.welcome-banner h2{color:#fff2d6}
+.stat-card,.dash-card,.feature-card,.payment-card,.photo-card{
+ border:1px solid #eadde0!important;border-radius:17px!important;
+ box-shadow:0 8px 28px #4b1c2a0b!important;
+ transition:transform .2s,box-shadow .2s
+}
+.stat-card:hover,.dash-card:hover,.feature-card:hover,.photo-card:hover{
+ transform:translateY(-3px);box-shadow:0 14px 32px #4b1c2a14!important
+}
+.stat-card{background:linear-gradient(145deg,#fff,#fff8f2)}
+.stat-icon{border-radius:13px}
+.section-heading h2,.dash-card h3,.feature-card h3{color:var(--psc-wine)}
+button.primary-btn,.primary-btn,.save-btn{
+ background:linear-gradient(110deg,#6b1733,#a43857)!important;
+ color:white!important;border:0!important;border-radius:10px!important;
+ box-shadow:0 6px 16px #64152f25
+}
+button.secondary-btn,.secondary-btn{
+ border:1px solid #d9b77d!important;border-radius:10px!important;
+ color:#6b1733!important;background:#fffaf3!important
+}
+input,select,textarea{
+ border:1px solid #e5d6d8;border-radius:9px;padding:11px 12px;
+ background:#fff;color:#35212a;outline:none;max-width:100%
+}
+input:focus,select:focus,textarea:focus{
+ border-color:#a34c68;box-shadow:0 0 0 3px #a34c681a
+}
+table{border-collapse:separate;border-spacing:0;width:100%;overflow:hidden;border-radius:12px}
+th{background:#f6e9e9;color:#64152f;font-weight:800}
+td,th{padding:12px 14px;border-bottom:1px solid #f0e5e4}
+tr:hover td{background:#fffaf6}
+.notice{border-radius:12px}
+.psc-auth-gate{
+ position:fixed;inset:0;z-index:99999;display:flex;align-items:center;
+ justify-content:center;padding:22px;overflow:auto;
+ background:radial-gradient(ellipse at 15% 15%,#9c405b 0%,transparent 38%),
+ radial-gradient(ellipse at 85% 90%,#d4a45d55 0%,transparent 35%),
+ linear-gradient(135deg,#2e0c1c,#5b1630 52%,#32101f)
+}
+.psc-login-glow{position:absolute;border-radius:50%;filter:blur(3px);pointer-events:none}
+.psc-glow-one{width:260px;height:260px;top:5%;right:8%;background:#d5a75b22}
+.psc-glow-two{width:330px;height:330px;bottom:-12%;left:2%;background:#c35b7920}
+.psc-login-card{
+ position:relative;width:min(460px,100%);padding:38px 36px 27px;
+ border:1px solid #ffffff85;border-radius:25px;
+ background:linear-gradient(145deg,#fffdfb,#fff6ee);
+ box-shadow:0 30px 90px #16030c70;animation:pscRise .45s ease-out
+}
+@keyframes pscRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.psc-login-brand{text-align:center;margin-bottom:28px;color:#64152f;font-weight:900;letter-spacing:4px}
+.psc-brand-emblem{
+ width:66px;height:66px;margin:0 auto 12px;border-radius:21px;
+ display:grid;place-items:center;font: bold 42px Georgia,serif;color:#4b1727;
+ background:linear-gradient(135deg,#ffe9b5,#c18a39);
+ box-shadow:0 9px 24px #a978343d;border:2px solid #fff
+}
+.psc-login-brand small{display:block;font-size:9px;letter-spacing:2px;color:#96734e;margin-top:6px}
+.psc-login-heading{text-align:center;margin-bottom:25px}
+.psc-overline{font-size:10px;letter-spacing:3px;color:#b08445;font-weight:900}
+.psc-login-heading h2{font: bold 34px Georgia,serif;color:#59152d;margin:9px 0}
+.psc-login-heading p{font-size:13px;color:#887780;margin:0}
+.psc-login-card label{display:block;font-size:12px;font-weight:800;color:#512238;margin:17px 0 8px}
+.psc-input-wrap{
+ height:51px;display:flex;align-items:center;gap:10px;padding:0 13px;
+ border:1px solid #e6d8d8;border-radius:11px;background:#fff;
+ transition:.2s
+}
+.psc-input-wrap:focus-within{border-color:#a34c68;box-shadow:0 0 0 4px #a34c6815}
+.psc-field-icon{color:#b08445;font-size:17px}
+.psc-input-wrap input{flex:1;min-width:0;border:0!important;box-shadow:none!important;padding:10px 0;background:transparent}
+.psc-eye{border:0;background:#f8edf0;color:#76213e;border-radius:7px;padding:7px 9px;font-size:10px;font-weight:900}
+.psc-login-button{
+ width:100%;margin-top:24px;padding:15px 18px;border:0;border-radius:11px;
+ display:flex;justify-content:space-between;align-items:center;
+ color:#fff;background:linear-gradient(105deg,#5c142d,#9e3657 65%,#b77b4a);
+ box-shadow:0 10px 23px #64152f35;font-size:12px;font-weight:900;letter-spacing:1.5px
+}
+.psc-login-button:hover{box-shadow:0 13px 27px #64152f45;transform:translateY(-2px)}
+.psc-login-status{min-height:19px;text-align:center;color:#a12b43;font-size:12px;font-weight:700;margin:13px 0 0}
+.psc-login-foot{text-align:center;margin-top:23px;padding-top:17px;border-top:1px solid #eee1d9;color:#b18b58;font-size:9px;letter-spacing:1.4px;font-weight:800}
+.psc-account-bar{
+ display:none;position:relative;z-index:1000;background:linear-gradient(100deg,#421022,#741e3b);
+ color:white;padding:12px 18px;gap:12px;align-items:center;flex-wrap:wrap
+}
+.psc-account-bar input{width:175px;padding:9px;border:1px solid #ffffff40}
+.psc-password-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.psc-password-form button,.psc-logout{
+ border:1px solid #e5c47e;background:#d8ad62;color:#3c1423;
+ padding:9px 13px;border-radius:8px;font-weight:800
+}
+.psc-logout{background:transparent;color:#fff;border-color:#ffffff70}
+@media(max-width:600px){
+ .psc-login-card{padding:29px 22px 23px;border-radius:20px}
+ .psc-login-heading h2{font-size:29px}
+ .psc-account-bar{padding:10px;gap:9px}
+ .psc-password-form{width:100%}
+ .psc-password-form input{width:100%}
+ .psc-password-form button{width:100%}
+ .psc-login-button{padding:14px}
+}
+
+/* ===== POONAM STORE ADMIN DESIGN UPGRADE ===== */
+:root {
+  --psc-maroon:#741b35;
+  --psc-deep:#451024;
+  --psc-gold:#d6a64b;
+  --psc-cream:#fff8ed;
+  --psc-pink:#f9e5ec;
+  --psc-purple:#7547a5;
+}
+body {
+  background:linear-gradient(135deg,#fff8ed 0%,#f9e5ec 55%,#f4eaff 100%) !important;
+  font-size:16px;
+}
+#mainContent,.main-content,.content-area {
+  width:100%;
+  max-width:none !important;
+}
+.page-section {
+  width:100%;
+  max-width:1600px;
+  margin-left:auto;
+  margin-right:auto;
+  padding:26px !important;
+}
+.dash-card {
+  background:rgba(255,255,255,.96) !important;
+  border:1px solid #f0d8df !important;
+  border-radius:20px !important;
+  box-shadow:0 9px 28px rgba(85,24,48,.09) !important;
+  padding:24px !important;
+  margin-bottom:22px !important;
+}
+.section-heading h2 {
+  color:var(--psc-maroon) !important;
+  font-size:clamp(25px,3vw,34px) !important;
+  font-weight:800 !important;
+}
+.section-kicker {
+  color:#a36b16 !important;
+  font-weight:800;
+  letter-spacing:2px;
+}
+button,.primary-btn,.secondary-btn {
+  border-radius:11px !important;
+  padding:11px 19px !important;
+  font-weight:700 !important;
+  transition:transform .2s,box-shadow .2s,filter .2s;
+}
+button:hover,.primary-btn:hover,.secondary-btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px #741b3530;
+  filter:brightness(1.04);
+}
+.primary-btn {
+  background:linear-gradient(110deg,#741b35,#a52e55) !important;
+  color:#fff !important;
+  border:0 !important;
+}
+.secondary-btn {
+  background:linear-gradient(110deg,#fff0d1,#f8dca4) !important;
+  color:#57233a !important;
+  border:1px solid #e7c47e !important;
+}
+input,select,textarea {
+  min-height:44px;
+  border:1px solid #e5cbd4 !important;
+  border-radius:10px !important;
+  padding:10px 13px !important;
+  background:#fffdfb !important;
+  font-size:15px !important;
+  box-sizing:border-box;
+}
+input:focus,select:focus,textarea:focus {
+  outline:3px solid #d6a64b40 !important;
+  border-color:#a52e55 !important;
+}
+label {
+  display:block;
+  color:#552238;
+  font-weight:700;
+  margin-bottom:7px;
+}
+table {
+  border-collapse:separate !important;
+  border-spacing:0;
+  overflow:hidden;
+  border-radius:12px;
+}
+thead th {
+  background:#741b35 !important;
+  color:white !important;
+  padding:14px !important;
+}
+tbody td {
+  padding:13px !important;
+  border-bottom:1px solid #f1e2e7;
+}
+tbody tr:nth-child(even) {background:#fff7f8;}
+#pscAuthGate {
+  background:linear-gradient(135deg,#451024,#741b35 55%,#a94c70) !important;
+  padding:35px !important;
+}
+#pscAuthGate > * {
+  max-width:520px;
+}
+#pscLoginForm,#pscAccountBar {
+  border-radius:20px;
+}
+#pscLoginForm input {
+  width:100%;
+  min-height:50px;
+}
+#pscLoginName::placeholder,#pscLoginPassword::placeholder {
+  color:#927985;
+  opacity:1;
+}
+.sidebar,.admin-sidebar {
+  background:linear-gradient(180deg,#451024,#741b35) !important;
+}
+.nav-item {
+  border-radius:10px !important;
+  margin:4px 8px;
+}
+.nav-item.active {
+  background:linear-gradient(100deg,#d6a64b,#f0d18d) !important;
+  color:#451024 !important;
+  font-weight:800;
+}
+@media(max-width:900px) {
+  .page-section {padding:15px !important;}
+  .dash-card {padding:17px !important;}
+}
+@media(max-width:600px) {
+  .page-section {padding:10px !important;}
+  .dash-card {padding:14px !important;border-radius:14px !important;}
+  .section-heading {gap:10px;align-items:flex-start;}
+  input,select,textarea {width:100%;max-width:100%;}
+  table {font-size:13px;}
+  #pscAuthGate {padding:15px !important;}
+}
+/* ===== END DESIGN UPGRADE ===== */
+
+
+/* POONAM FINAL SPLIT LOGIN DESIGN */
+#pscAuthGate { display:flex !important; align-items:center !important; justify-content:center !important; background:linear-gradient(rgba(35,0,30,.28),rgba(35,0,30,.28)),url("/assets/images/poonam-fashion-bg.svg") center/cover no-repeat !important; }
+#pscAuthGate::before { content:none !important; display:none !important; }
+#pscAuthGate > .psc-login-glow {
+  display:none !important;
+}
+#pscLoginForm {
+  position:relative !important;
+  z-index:2 !important;
+  width:100% !important;
+  max-width:470px !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  margin:0 auto !important;
+  padding:30px 32px !important;
+  border:2px solid #e4c47b !important;
+  border-radius:25px !important;
+  background:linear-gradient(145deg,#fff,#fff2fa) !important;
+  box-shadow:0 22px 65px rgba(0,0,0,.38) !important;
+}
+#pscLoginForm::before {
+  content:none !important;
+}
+#pscLoginForm::after {
+  content:none !important;
+}
+#pscLoginForm .psc-login-brand {
+  text-align:center !important;
+  margin-bottom:17px !important;
+}
+#pscLoginForm .psc-brand-emblem {
+  width:58px !important;
+  height:58px !important;
+  margin:0 auto 8px !important;
+  border-radius:50% !important;
+  display:grid !important;
+  place-items:center !important;
+  background:linear-gradient(135deg,#75105c,#d62a91) !important;
+  color:#fff !important;
+  font-family:Georgia,serif !important;
+  font-size:30px !important;
+  border:3px solid #e5c77e !important;
+}
+#pscLoginForm .psc-login-brand > span {
+  display:block !important;
+  color:#81105c !important;
+  font-family:Georgia,serif !important;
+  font-size:25px !important;
+  font-weight:900 !important;
+  letter-spacing:2px !important;
+}
+#pscLoginForm .psc-login-brand small {
+  display:block !important;
+  color:#9b6b35 !important;
+  font-size:11px !important;
+  letter-spacing:1.5px !important;
+}
+#pscLoginForm .psc-login-heading {
+  text-align:center !important;
+  margin-bottom:20px !important;
+}
+#pscLoginForm .psc-login-heading h2 {
+  color:#71104f !important;
+  font-size:27px !important;
+  margin:8px 0 !important;
+}
+#pscLoginForm .psc-login-heading p {
+  color:#775d72 !important;
+  font-size:14px !important;
+}
+#pscLoginForm label {
+  display:block !important;
+  margin:13px 0 7px !important;
+  color:#571343 !important;
+  font-weight:700 !important;
+}
+#pscLoginForm .psc-input-wrap {
+  display:flex !important;
+  align-items:center !important;
+  gap:9px !important;
+  width:100% !important;
+  min-height:49px !important;
+  box-sizing:border-box !important;
+  padding:0 10px !important;
+  border:1.5px solid #dfc5dc !important;
+  border-radius:12px !important;
+  background:#fff !important;
+}
+#pscLoginForm .psc-field-icon {
+  flex:0 0 22px !important;
+  color:#a21a79 !important;
+  font-size:13px !important;
+  text-align:center !important;
+}
+#pscLoginForm .psc-input-wrap input {
+  flex:1 1 auto !important;
+  width:100% !important;
+  min-width:0 !important;
+  height:45px !important;
+  min-height:45px !important;
+  padding:8px 5px !important;
+  border:0 !important;
+  outline:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  font-size:15px !important;
+}
+#pscLoginForm .psc-eye {
+  flex:0 0 auto !important;
+  width:auto !important;
+  min-height:34px !important;
+  padding:5px 9px !important;
+  border:0 !important;
+  border-radius:8px !important;
+  background:#f5e4f1 !important;
+  color:#81105c !important;
+  font-size:11px !important;
+  font-weight:bold !important;
+}
+#pscLoginForm .psc-login-button {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  width:100% !important;
+  min-height:51px !important;
+  margin-top:21px !important;
+  padding:0 18px !important;
+  border:0 !important;
+  border-radius:12px !important;
+  background:linear-gradient(100deg,#6410a8,#b20b83,#ed287d) !important;
+  color:#fff !important;
+  font-weight:800 !important;
+  font-size:16px !important;
+  cursor:pointer !important;
+}
+#pscLoginForm .psc-login-foot {
+  text-align:center !important;
+  margin-top:18px !important;
+  color:#98728e !important;
+  font-size:11px !important;
+  letter-spacing:1px !important;
+}
+@media(max-width:800px) {
+  #pscAuthGate { display:flex !important; align-items:center !important; justify-content:center !important; background:linear-gradient(rgba(35,0,30,.28),rgba(35,0,30,.28)),url("/assets/images/poonam-fashion-bg.svg") center/cover no-repeat !important; }
+/* END POONAM LOGIN FASHION BACKGROUND */
+
+/* POONAM FASHION BACKGROUND ONLY - LOGIN CARD UNCHANGED */
+#pscAuthGate {
+  background-color: #35102f !important;
+  background-image:
+    linear-gradient(rgba(35,0,30,.28), rgba(35,0,30,.28)),
+    url("/assets/images/poonam-fashion-bg.svg") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+/* END POONAM FASHION BACKGROUND */
+
+/* POONAM PREMIUM BOUTIQUE LOGIN BACKGROUND */
+#pscAuthGate {
+  background:
+    linear-gradient(120deg,rgba(42,0,35,.65),rgba(50,0,50,.30)),
+    url("/assets/images/poonam-fashion-bg.svg") center/cover no-repeat !important;
+}
+
+/* Shop branding */
+#pscLoginForm .psc-login-brand {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+#pscLoginForm .psc-login-brand > span {
+  letter-spacing: 4px !important;
+  font-weight: 800 !important;
+}
+
+#pscLoginForm .psc-login-brand small {
+  letter-spacing: 2px !important;
+  font-weight: 700 !important;
+}
+/* END POONAM PREMIUM LOGIN */
+
+/* POONAM PREMIUM BOUTIQUE LOGIN BACKGROUND */
+#pscAuthGate {
+  background:
+    linear-gradient(120deg,rgba(42,0,35,.65),rgba(50,0,50,.30)),
+    url("/assets/images/poonam-fashion-bg.svg") center/cover no-repeat !important;
+}
+
+/* Shop branding */
+#pscLoginForm .psc-login-brand {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+#pscLoginForm .psc-login-brand > span {
+  letter-spacing: 4px !important;
+  font-weight: 800 !important;
+}
+
+#pscLoginForm .psc-login-brand small {
+  letter-spacing: 2px !important;
+  font-weight: 700 !important;
+}
+/* END POONAM PREMIUM LOGIN */
+
+/* FINAL POONAM LOGIN BACKGROUND FIX */
+#pscAuthGate,
+#pscAuthGate.psc-auth-gate {
+  background-color: #35102f !important;
+  background-image:
+    linear-gradient(rgba(35,0,30,.25),rgba(35,0,30,.25)),
+    url("/assets/images/poonam-fashion-bg.svg") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+/* END FINAL BACKGROUND FIX */
+
+#pscAuthGate { background-image: linear-gradient(rgba(35,0,30,.25),rgba(35,0,30,.25)), url('/assets/images/poonam-fashion-bg.svg') !important; background-position:center !important; background-size:cover !important; background-repeat:no-repeat !important; }
+
+
+ /* POONAM LARGER LOGIN BOX */
+#pscLoginForm {
+  width:100% !important;
+  max-width:540px !important;
+  padding:38px 42px !important;
+}
+@media(max-width:600px) {
+  #pscLoginForm {
+    padding:26px 22px !important;
+  }
+}
+/* RESTORE POONAM SAREE LOGIN */
+#pscAuthGate { display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; background:linear-gradient(rgba(35,0,30,.25),rgba(35,0,30,.25)),url('/assets/images/hero-1.jpg') center/cover no-repeat !important; }
+#pscAuthGate::before { display:none !important; content:none !important; }
+#pscLoginForm { width: min(92vw,600px) !important; max-width:600px !important; padding:46px 48px !important; transform:none !important; }
+@media(max-width:600px){#pscLoginForm{width:94vw !important;padding:28px 22px !important;}}
+#pscAuthGate #pscLoginForm{width:620px!important;max-width:92vw!important;min-height:520px!important;padding:48px 52px!important;box-sizing:border-box!important;flex:0 1 620px!important}#pscAuthGate .psc-field-icon{display:none!important}@media(max-width:600px){#pscAuthGate #pscLoginForm{width:94vw!important;min-height:0!important;padding:30px 22px!important}}
+
+/* POONAM PREMIUM SHOWROOM LOGIN */
+#pscAuthGate {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+  background:
+    linear-gradient(90deg,rgba(35,5,17,.58),rgba(48,8,22,.28),rgba(35,5,17,.52)),
+    url("../images/hero-1.jpg") center center / cover no-repeat,
+    #3b071c !important;
+}
+
+#pscAuthGate :has(> #pscLoginForm) {
+  background: rgba(39, 20, 22, .82) !important;
+  border: 1px solid rgba(220, 183, 112, .75) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.5), inset 0 0 25px rgba(218,180,105,.08) !important;
+  backdrop-filter: blur(16px);
+}
+
+#pscLoginForm {
+  padding: 28px !important;
+  border-radius: 16px !important;
+}
+
+#pscAuthGate label {
+  color: #f6e5c3 !important;
+}
+
+#pscAuthGate input {
+  background: rgba(255,255,255,.10) !important;
+  color: #fff8ed !important;
+  border: 1px solid rgba(218,180,105,.65) !important;
+  border-radius: 9px !important;
+}
+
+#pscAuthGate input::placeholder {
+  color: #d5c4b7 !important;
+}
+
+#pscAuthGate button[type="submit"] {
+  background: linear-gradient(100deg,#790b36,#b51b50) !important;
+  color: #ffe6ae !important;
+  border: 1px solid #d9b56c !important;
+  border-radius: 9px !important;
+  font-weight: 800 !important;
+  letter-spacing: .6px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.25);
+}
+
+#pscAuthGate button[type="submit"]:hover {
+  filter: brightness(1.15);
+}
+
+@media(max-width:600px) {
+  #pscAuthGate {
+    padding: 14px !important;
+    background-position: center !important;
+  }
+  #pscLoginForm {
+    padding: 22px 18px !important;
+    width: 100% !important;
+  }
+}
+
+
+/* POONAM PREMIUM SHOWROOM LOGIN */
+#pscAuthGate {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+  background:
+    linear-gradient(90deg,rgba(35,5,17,.58),rgba(48,8,22,.28),rgba(35,5,17,.52)),
+    url("../images/hero-1.jpg") center center / cover no-repeat,
+    #3b071c !important;
+}
+#pscAuthGate :has(> #pscLoginForm) {
+  background: rgba(39,20,22,.82) !important;
+  border: 1px solid rgba(220,183,112,.75) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.5), inset 0 0 25px rgba(218,180,105,.08) !important;
+  backdrop-filter: blur(16px);
+}
+#pscLoginForm { padding: 28px !important; border-radius: 16px !important; }
+#pscAuthGate label { color: #f6e5c3 !important; }
+#pscAuthGate input {
+  background: rgba(255,255,255,.10) !important;
+  color: #fff8ed !important;
+  border: 1px solid rgba(218,180,105,.65) !important;
+  border-radius: 9px !important;
+}
+#pscAuthGate input::placeholder { color: #d5c4b7 !important; }
+#pscAuthGate button[type="submit"] {
+  background: linear-gradient(100deg,#790b36,#b51b50) !important;
+  color: #ffe6ae !important;
+  border: 1px solid #d9b56c !important;
+  border-radius: 9px !important;
+  font-weight: 800 !important;
+  letter-spacing: .6px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.25);
+}
+#pscAuthGate button[type="submit"]:hover { filter: brightness(1.15); }
+@media(max-width:600px) {
+  #pscAuthGate { padding: 14px !important; background-position: center !important; }
+  #pscLoginForm { padding: 22px 18px !important; width: 100% !important; }
+}
+
+/* PREMIUM POONAM LOGIN CARD */
+#pscAuthGate{background:linear-gradient(90deg,rgba(35,5,17,.65),rgba(35,5,17,.28),rgba(35,5,17,.55)),url('../images/hero-1.jpg') center/cover no-repeat!important}
+#pscAuthGate .psc-login-card{width:min(470px,94vw)!important;padding:42px 38px!important;background:rgba(39,13,25,.88)!important;border:1px solid #d8b66b!important;border-radius:22px!important;box-shadow:0 25px 80px #16030dcc,inset 0 0 30px #d8b66b18!important;backdrop-filter:blur(18px)!important;color:#fff2dc!important}
+#pscAuthGate .psc-brand-emblem{background:linear-gradient(145deg,#f5dfaa,#b88a3d)!important;color:#59152d!important;border:2px solid #fff0c7!important;box-shadow:0 0 22px #d8b66b55!important}
+#pscAuthGate .psc-login-brand span{color:#f2d28e!important;letter-spacing:5px!important}
+#pscAuthGate .psc-login-brand small,#pscAuthGate .psc-login-heading p{color:#e1cbbd!important}
+#pscAuthGate .psc-overline{color:#e6c17a!important;letter-spacing:3px!important}
+#pscAuthGate .psc-login-heading h2{color:#fff0d2!important}
+#pscAuthGate label{color:#f2dfc0!important}
+#pscAuthGate .psc-input-wrap input{background:#ffffff12!important;color:white!important;border:1px solid #b8955c!important;border-radius:10px!important}
+#pscAuthGate .psc-input-wrap input::placeholder{color:#cbb9b5!important}
+#pscAuthGate .psc-eye{color:#f1d18c!important}
+#pscAuthGate .psc-login-button{background:linear-gradient(100deg,#7c153b,#bd315e)!important;color:#ffe8b7!important;border:1px solid #e2bf79!important;border-radius:10px!important;letter-spacing:2px!important;box-shadow:0 8px 25px #0005!important}
+#pscAuthGate .psc-login-foot{color:#d8b66b!important;border-top:1px solid #d8b66b55!important;padding-top:18px!important}
+@media(max-width:600px){#pscAuthGate .psc-login-card{padding:28px 22px!important}}
+
+#pscAuthGate #pscLoginForm{background:#27101c!important;border:2px solid #d8b66b!important;border-radius:22px!important;width:470px!important;max-width:94vw!important;padding:40px!important;box-shadow:0 20px 60px #0009!important;color:#fff!important}
+#pscAuthGate{background:linear-gradient(90deg,#26071399,#26071355),url(/assets/images/hero-1.jpg) center/cover no-repeat!important}
+#pscAuthGate label{color:#f5dfaa!important}
+#pscAuthGate .psc-login-heading h2{color:#f5dfaa!important}
+#pscAuthGate .psc-login-button{background:linear-gradient(90deg,#791337,#bd315e)!important;color:#ffe8b7!important;border:1px solid #d8b66b!important}
+
+
+/* FINAL LOGIN DESIGN - CLEAN OVERRIDE */
+#pscAuthGate.psc-auth-gate{background:linear-gradient(90deg,rgba(35,5,17,.68),rgba(35,5,17,.28),rgba(35,5,17,.58)),url(/assets/images/hero-1.jpg) center/cover no-repeat!important;}
+#pscAuthGate #pscLoginForm.psc-login-card{display:block!important;width:min(540px,94vw)!important;max-width:94vw!important;min-height:0!important;height:auto!important;flex:0 1 540px!important;box-sizing:border-box!important;padding:48px 46px!important;margin:auto!important;border:2px solid #d8b66b!important;border-radius:24px!important;background:rgba(39,13,25,.94)!important;box-shadow:0 22px 65px #000b!important;color:#fff!important;}
+#pscAuthGate .psc-brand-emblem{background:linear-gradient(145deg,#f5dfaa,#b88a3d)!important;color:#59152d!important;}
+#pscAuthGate .psc-login-brand span,#pscAuthGate .psc-login-heading h2{color:#f5dfaa!important;}
+#pscAuthGate .psc-login-brand small,#pscAuthGate .psc-login-heading p,#pscAuthGate label{color:#f2dfc0!important;}
+#pscAuthGate .psc-overline,#pscAuthGate .psc-eye,#pscAuthGate .psc-login-foot{color:#e6c17a!important;}
+#pscAuthGate .psc-input-wrap input{background:#ffffff12!important;color:white!important;border:1px solid #b8955c!important;border-radius:10px!important;}
+#pscAuthGate .psc-login-button{background:linear-gradient(100deg,#7c153b,#bd315e)!important;color:#ffe8b7!important;border:1px solid #e2bf79!important;border-radius:10px!important;}
+@media(max-width:600px){#pscAuthGate #pscLoginForm.psc-login-card{padding:30px 22px!important;width:94vw!important;}}
+
+/* LOGIN CARD WIDTH FIX */
+#pscAuthGate > #pscLoginForm{width:min(540px,94vw)!important;max-width:540px!important;flex:0 1 540px!important;}
+#pscAuthGate > .psc-login-glow{max-width:none!important;}

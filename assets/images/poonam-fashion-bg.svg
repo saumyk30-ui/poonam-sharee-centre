@@ -1,0 +1,67 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1">
+  <stop stop-color="#26051f"/>
+  <stop offset=".5" stop-color="#64143e"/>
+  <stop offset="1" stop-color="#210d36"/>
+ </linearGradient>
+ <linearGradient id="silk" x2="1" y2="1">
+  <stop stop-color="#ffb0c7"/><stop offset=".5" stop-color="#b20e58"/><stop offset="1" stop-color="#6b073d"/>
+ </linearGradient>
+ <linearGradient id="gold" x2="1" y2="1">
+  <stop stop-color="#fff0a0"/><stop offset="1" stop-color="#b47a20"/>
+ </linearGradient>
+ <linearGradient id="shirt" x2="1" y2="1">
+  <stop stop-color="#fff7e9"/><stop offset="1" stop-color="#d9b6c8"/>
+ </linearGradient>
+ <linearGradient id="pants" x2="1" y2="1">
+  <stop stop-color="#7776b5"/><stop offset="1" stop-color="#25264f"/>
+ </linearGradient>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/>
+<circle cx="800" cy="460" r="420" fill="#b64c83" opacity=".12"/>
+<g opacity=".22" fill="none" stroke="#f7d58c" stroke-width="3">
+ <path d="M0 150 Q400 0 800 150 T1600 150"/>
+ <path d="M0 850 Q400 700 800 850 T1600 850"/>
+</g>
+<!-- Saree display -->
+<g transform="translate(95 170)">
+ <path d="M90 30 Q180 -10 270 30 L340 660 Q190 750 30 660Z" fill="url(#silk)" stroke="#f7d58c" stroke-width="8"/>
+ <path d="M90 30 Q180 140 270 30 L340 660 Q190 750 30 660Z" fill="none" stroke="#ffd77e" stroke-width="9"/>
+ <path d="M65 580 Q180 630 310 580 L325 650 Q175 715 40 650Z" fill="url(#gold)"/>
+ <g fill="none" stroke="#ffe5a0" stroke-width="5">
+  <path d="M100 90 Q180 150 280 90 M85 180 Q180 240 300 180 M75 270 Q180 330 310 270 M60 360 Q180 420 320 360"/>
+ </g>
+ <g fill="#ffe5a0">
+  <circle cx="180" cy="120" r="10"/><circle cx="145" cy="250" r="9"/>
+  <circle cx="235" cy="330" r="10"/><circle cx="150" cy="450" r="9"/>
+  <circle cx="260" cy="520" r="10"/>
+ </g>
+ <path d="M100 30 L180 -55 L270 30" fill="none" stroke="#f4d58c" stroke-width="12"/>
+</g>
+<!-- Folded saree stack -->
+<g transform="translate(45 790)">
+ <path d="M0 20 Q100 -30 230 20 L250 75 Q110 110 0 75Z" fill="#e8a5c2" stroke="#f6d48a" stroke-width="5"/>
+ <path d="M20 0 Q130 -45 250 0 L270 55 Q130 90 20 55Z" fill="#6b2c91" stroke="#f6d48a" stroke-width="5"/>
+ <path d="M40 -25 Q150 -70 270 -25 L290 30 Q150 65 40 30Z" fill="#bd164f" stroke="#f6d48a" stroke-width="5"/>
+</g>
+<!-- Shirt display -->
+<g transform="translate(1110 190)">
+ <path d="M95 55 L160 15 L225 55 L310 120 L260 220 L225 185 L245 610 L75 610 L95 185 L60 220 L10 120Z" fill="url(#shirt)" stroke="#e8c98b" stroke-width="8"/>
+ <path d="M160 15 L125 100 L160 140 L195 100Z" fill="#9b285c" stroke="#e8c98b" stroke-width="5"/>
+ <path d="M160 140 L160 610" stroke="#9b285c" stroke-width="5"/>
+ <g fill="#8c3159"><circle cx="160" cy="220" r="6"/><circle cx="160" cy="290" r="6"/><circle cx="160" cy="360" r="6"/><circle cx="160" cy="430" r="6"/></g>
+ <path d="M85 300 L135 300 L135 390 L85 390Z" fill="none" stroke="#9b285c" stroke-width="4"/>
+</g>
+<!-- Pants display -->
+<g transform="translate(1370 270)">
+ <path d="M20 0 L205 0 L220 270 L175 650 L105 650 L95 300 L80 650 L10 650 L0 270Z" fill="url(#pants)" stroke="#e6c58b" stroke-width="8"/>
+ <path d="M20 0 L205 0 L205 75 L15 75Z" fill="#a7a1ce"/>
+ <path d="M110 5 L110 300" stroke="#d9c7e8" stroke-width="5"/>
+ <path d="M30 95 L80 95 M145 95 L195 95" stroke="#d9c7e8" stroke-width="4"/>
+</g>
+<g fill="#f5d58c" opacity=".8">
+ <circle cx="520" cy="180" r="5"/><circle cx="970" cy="780" r="6"/>
+ <circle cx="900" cy="180" r="4"/><circle cx="520" cy="800" r="5"/>
+</g>
+</svg>
